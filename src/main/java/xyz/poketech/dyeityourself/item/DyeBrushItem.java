@@ -1,6 +1,7 @@
 package xyz.poketech.dyeityourself.item;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -12,7 +13,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
-import org.apache.commons.lang3.RandomUtils;
 import org.jetbrains.annotations.NotNull;
 import xyz.poketech.dyeityourself.registry.DIYAttachments;
 import xyz.poketech.dyeityourself.registry.DIYDataComponents;
@@ -44,10 +44,11 @@ public class DyeBrushItem extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if(!player.level().isClientSide() && player.getPose() == Pose.CROUCHING) {
             ItemStack itemStack = player.getItemInHand(hand);
+            RandomSource random = player.getRandom();
 
-            int r = RandomUtils.nextInt(0, 256);
-            int g = RandomUtils.nextInt(0, 256);
-            int b = RandomUtils.nextInt(0, 256);
+            int r = random.nextInt(0, 256);
+            int g = random.nextInt(0, 256);
+            int b = random.nextInt(0, 256);
 
             int color = ColorUtil.getRGB(r,g,b);
 

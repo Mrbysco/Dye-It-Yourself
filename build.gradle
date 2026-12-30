@@ -2,12 +2,10 @@ plugins {
     id 'idea'
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.141'
-    id 'net.darkhax.curseforgegradle' version '1.2.30'
+    id 'net.neoforged.moddev' version '2.0.151'
+    id 'net.darkhax.curseforgegradle' version '1.3.37'
 }
 
-version = "${version}-${mc_version}"
-group = "${mod_group}"
 base {
     archivesName = "${mod_archive_name}"
 }
@@ -73,7 +71,7 @@ tasks.named('jar', Jar).configure {
                 "Specification-Vendor"    : "Poke",
                 "Specification-Version"   : "1", // We are version 1 of ourselves
                 "Implementation-Title"    : project.name,
-                "Implementation-Version"  : project.jar.archiveVersion,
+                "Implementation-Version"  : project.version,
                 "Implementation-Vendor"   : "Poke",
                 "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
         ])
@@ -84,6 +82,7 @@ tasks.named('jar', Jar).configure {
 publishing {
     publications {
         register('mavenJava', MavenPublication) {
+            artifactId = base.archivesName.get()
             from components.java
         }
     }

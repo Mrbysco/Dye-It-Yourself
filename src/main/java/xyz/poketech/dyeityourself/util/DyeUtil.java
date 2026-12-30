@@ -17,7 +17,7 @@ import java.util.Optional;
 
 public class DyeUtil {
 
-    private static Map<BlockState, DyeColor> stateColorCache = new HashMap<>();
+    private static final Map<BlockState, DyeColor> stateColorCache = new HashMap<>();
 
     public static DyeColor getDyeForFlowerAt(ServerLevel serverLevel, BlockPos pos) {
 

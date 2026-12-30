@@ -29,7 +29,7 @@ public final class DyeItYourself {
         DIYDataComponents.DATA_COMPONENT_TYPES.register(eventBus);
         DIYAttachments.ATTACHMENT_TYPES.register(eventBus);
 
-        CONFIG = ConfigHelper.register(eventBus, container, ModConfig.Type.SERVER, ConfigHandler::new);
+        CONFIG = ConfigHelper.register(eventBus, container, ModConfig.Type.SYNCED, ConfigHandler::new);
     }
 
     public void addTabContents(final BuildCreativeModeTabContentsEvent event) {
