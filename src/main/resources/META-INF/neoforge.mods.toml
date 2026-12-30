@@ -19,12 +19,12 @@ Lets the sheep dye themselves.
 [[dependencies.dyeityourself]]
 modId="minecraft"
 type="required"
-versionRange="[26.3,)"
+versionRange="[26.4,)"
 ordering="NONE"
 side="BOTH"
 [[dependencies.dyeityourself]]
 modId="neoforge"
 type="required"
-versionRange="[26.3.0.76,)"
+versionRange="[26.4.0.0-beta,)"
 ordering="NONE"
 side="BOTH"

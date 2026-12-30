@@ -6,7 +6,6 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.animal.sheep.Sheep;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gamerules.GameRules;
 import xyz.poketech.dyeityourself.DyeItYourself;
 import xyz.poketech.dyeityourself.util.DyeUtil;
@@ -22,18 +21,12 @@ public class EatFlowerGoal extends Goal {
     private final Mob flowerEaterEntity;
 
     /**
-     * The world the flower eater entity is eating from
-     */
-    private final Level entityWorld;
-
-    /**
      * Number of ticks since the entity started to eat flowers
      */
     int eatingFlowerTimer;
 
     public EatFlowerGoal(Mob flowerEaterEntityIn) {
         this.flowerEaterEntity = flowerEaterEntityIn;
-        this.entityWorld = flowerEaterEntityIn.level();
         this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
     }
 
@@ -50,7 +43,7 @@ public class EatFlowerGoal extends Goal {
     @Override
     public void start() {
         this.eatingFlowerTimer = 40;
-        this.entityWorld.broadcastEntityEvent(this.flowerEaterEntity, (byte) 10);
+        getServerLevel(this.flowerEaterEntity).broadcastEntityEvent(this.flowerEaterEntity, (byte) 10);
         this.flowerEaterEntity.getNavigation().stop();
     }
 
@@ -88,10 +81,10 @@ public class EatFlowerGoal extends Goal {
             BlockPos blockpos = getBlockPos();
 
             if (WorldUtil.isEntityOnFlower(this.flowerEaterEntity)) {
-                ServerLevel serverLevel = getServerLevel(this.entityWorld);
+                ServerLevel serverLevel = getServerLevel(this.flowerEaterEntity);
                 DyeColor color = DyeUtil.getDyeForFlowerAt(serverLevel, blockpos);
                 if (serverLevel.getGameRules().get(GameRules.MOB_GRIEFING)) {
-                    this.entityWorld.destroyBlock(blockpos, false);
+                    serverLevel.destroyBlock(blockpos, false);
                 }
 
                 this.flowerEaterEntity.ate();

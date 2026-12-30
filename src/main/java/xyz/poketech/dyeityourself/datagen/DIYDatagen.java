@@ -10,7 +10,7 @@ public class DIYDatagen {
 
 	@SubscribeEvent
 	public static void gatherData(GatherDataEvent.Client event) {
-		event.createProvider(DIYModelProvider::new);
+		event.addProvider(DIYModelProvider::new);
 	}
 
 }
